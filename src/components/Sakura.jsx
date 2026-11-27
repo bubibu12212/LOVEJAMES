@@ -91,7 +91,8 @@ export function SakuraTrees({ trees }) {
 }
 
 // kelopak sakura yang berjatuhan di sekitar pemain
-const PETALS = 420
+// lebih sedikit di HP supaya ringan
+const PETALS = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches ? 180 : 300
 export function Petals({ followRef }) {
   const ref = useRef()
   const data = useMemo(() => {

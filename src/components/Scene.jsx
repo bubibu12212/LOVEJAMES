@@ -330,7 +330,7 @@ export default function Scene({ mode, world, progressRef, onFocus, onWorldSwitch
         intensity={0.85}
         color="#b7c3ff"
         castShadow
-        shadow-mapSize={[2048, 2048]}
+        shadow-mapSize={[1024, 1024]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.04}
         shadow-camera-left={-26}

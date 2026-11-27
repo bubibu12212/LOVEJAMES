@@ -1,9 +1,11 @@
-import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { KeyboardControls } from '@react-three/drei'
-import Scene from './components/Scene'
+import { KeyboardControls, PerformanceMonitor } from '@react-three/drei'
 import Overlay from './components/Overlay'
 import { Nav, Hero, About, Contact } from './components/Sections'
+
+// taman 3D (kode + model pohon & karakter) baru diunduh saat pengunjung mendekati section Projects
+const Scene = lazy(() => import('./components/Scene'))
 
 const keyMap = [
   { name: 'forward', keys: ['KeyW', 'ArrowUp'] },
@@ -21,6 +23,8 @@ export default function App() {
   const [contactOpen, setContactOpen] = useState(false) // jendela kontak
   const [fade, setFade] = useState(false)
   const [inView, setInView] = useState(false)
+  const [near, setNear] = useState(false)
+  const [dpr, setDpr] = useState(1.5)
   const [canEnter, setCanEnter] = useState(false)
   const section = useRef()
   const stage = useRef()
@@ -89,7 +93,10 @@ export default function App() {
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting))
     io.observe(section.current)
-    return () => io.disconnect()
+    // mulai muat taman sedikit sebelum terlihat, lalu biarkan tetap terpasang
+    const pre = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); pre.disconnect() } }, { rootMargin: '500px 0px' })
+    pre.observe(section.current)
+    return () => { io.disconnect(); pre.disconnect() }
   }, [])
 
   useEffect(() => {
@@ -117,12 +124,15 @@ export default function App() {
         <div className="gate-section" ref={section}>
           <div className={`stage ${mode === 'explore' ? 'is-explore' : ''}`} ref={stage}>
             <KeyboardControls map={keyMap}>
-              <Canvas
+              {near && <Canvas
                 shadows
-                dpr={[1, 2]}
+                dpr={dpr}
+                gl={{ powerPreference: 'high-performance' }}
                 frameloop={inView || mode === 'explore' ? 'always' : 'never'}
                 camera={{ position: [0, 2.6, 22], fov: 50, near: 0.1, far: 500 }}
               >
+                {/* resolusi turun otomatis kalau FPS perangkat rendah */}
+                <PerformanceMonitor onIncline={() => setDpr(1.5)} onDecline={() => setDpr(1)} flipflops={3} onFallback={() => setDpr(1)} />
                 <Suspense fallback={null}>
                   <Scene
                     mode={mode}
@@ -134,7 +144,7 @@ export default function App() {
                     onOpenContact={openContact}
                   />
                 </Suspense>
-              </Canvas>
+              </Canvas>}
             </KeyboardControls>
             <Overlay
               mode={mode}

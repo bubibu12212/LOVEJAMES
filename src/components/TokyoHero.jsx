@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
+import { PerformanceMonitor } from '@react-three/drei'
 import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing'
 import * as THREE from 'three'
 import TokyoTower from './TokyoTower'
@@ -154,6 +155,7 @@ function RedSun() {
 export default function TokyoHero() {
   const wrap = useRef()
   const [visible, setVisible] = useState(true)
+  const [dpr, setDpr] = useState(1.5)
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting))
     io.observe(wrap.current)
@@ -162,7 +164,9 @@ export default function TokyoHero() {
 
   return (
     <div className="hero-canvas" ref={wrap}>
-      <Canvas dpr={[1, 1.75]} frameloop={visible ? 'always' : 'never'} camera={{ position: [0, 8, 44], fov: 38, near: 0.5, far: 400 }}>
+      <Canvas dpr={dpr} gl={{ powerPreference: 'high-performance' }} frameloop={visible ? 'always' : 'never'} camera={{ position: [0, 8, 44], fov: 38, near: 0.5, far: 400 }}>
+        {/* resolusi turun otomatis kalau FPS perangkat rendah */}
+        <PerformanceMonitor onIncline={() => setDpr(1.5)} onDecline={() => setDpr(1)} flipflops={3} onFallback={() => setDpr(1)} />
         <color attach="background" args={['#0a0a0b']} />
         <fog attach="fog" args={['#0a0a0b', 70, 140]} />
         <RedSun />

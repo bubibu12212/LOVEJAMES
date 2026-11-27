@@ -131,7 +131,7 @@ export default function TokyoTower(props) {
         </mesh>
       ))}
       {[[0, 37.1, 0], [0.4, 26.2, 0.4], [-0.4, 26.2, -0.4], [2.9, 13.7, 0], [-2.9, 13.7, 0]].map((p, i) => (
-        <mesh key={i} position={p}>
+        <mesh key={i} position={p} userData={{ dynamic: true }}>
           <sphereGeometry args={[i === 0 ? 0.16 : 0.1, 10, 8]} />
           <meshBasicMaterial ref={(m) => { beacons.current[i] = m }} toneMapped={false} />
         </mesh>

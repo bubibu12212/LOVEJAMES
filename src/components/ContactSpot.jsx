@@ -40,7 +40,7 @@ function Host({ activeRef }) {
         <cylinderGeometry args={[0.75, 0.85, 0.2, 40]} />
         <meshStandardMaterial color="#77736c" roughness={0.9} />
       </mesh>
-      <group ref={ref} position={[0, 0.2, 0]}>
+      <group ref={ref} userData={{ dynamic: true }} position={[0, 0.2, 0]}>
         <group scale={0.33}>
           <primitive object={model} />
         </group>
@@ -115,7 +115,7 @@ function Board({ activeRef, onOpen }) {
         <boxGeometry args={[BW, BH, 0.06]} />
         <meshStandardMaterial color="#120e16" transparent opacity={0.85} roughness={0.2} metalness={0.3} />
       </mesh>
-      <mesh position={[0, 1.85, -0.04]}>
+      <mesh position={[0, 1.85, -0.04]} userData={{ dynamic: true }}>
         <boxGeometry args={[BW + 0.08, BH + 0.08, 0.02]} />
         <meshStandardMaterial ref={edge} color="#000" emissive={PINK} emissiveIntensity={1} toneMapped={false} />
       </mesh>

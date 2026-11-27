@@ -227,7 +227,7 @@ function Pond() {
         <meshStandardMaterial color="#141a14" side={THREE.BackSide} />
       </mesh>
       {koiColors.map((c, i) => (
-        <group key={i} ref={(g) => { koi.current[i] = g }}>
+        <group key={i} ref={(g) => { koi.current[i] = g }} userData={{ dynamic: true }}>
           <mesh scale={[0.13, 0.09, 0.42]}>
             <sphereGeometry args={[1, 12, 8]} />
             <meshStandardMaterial color={c} emissive={c} emissiveIntensity={0.15} roughness={0.5} />

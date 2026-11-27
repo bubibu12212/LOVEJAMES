@@ -79,7 +79,7 @@ export function PaperLantern({ position, onRef, color = '#e8382c', light = false
         <cylinderGeometry args={[0.012, 0.012, 0.5, 4]} />
         <meshBasicMaterial color="#111" />
       </mesh>
-      <mesh scale={[1, 1.35, 1]}>
+      <mesh scale={[1, 1.35, 1]} userData={{ dynamic: true }}>
         <sphereGeometry args={[0.32, 20, 14]} />
         <meshStandardMaterial ref={mat} color={color} emissive="#ff7a3a" emissiveIntensity={0.12} roughness={0.9} />
       </mesh>

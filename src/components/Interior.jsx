@@ -179,7 +179,7 @@ function MainScreen({ project, w, h, position, rotation = [0, 0, 0], holo = fals
   const out = () => { document.body.style.cursor = '' }
   return (
     <group position={position} rotation={rotation}>
-      <mesh position={[0, 0, -0.03]}>
+      <mesh position={[0, 0, -0.03]} userData={{ dynamic: true }}>
         <boxGeometry args={[w + 0.1, h + 0.1, 0.04]} />
         <meshStandardMaterial ref={glow} color={holo ? '#0b2533' : '#0a0a0b'} emissive={project.accent} emissiveIntensity={0.5} toneMapped={false} transparent={holo} opacity={holo ? 0.5 : 1} />
       </mesh>
@@ -301,7 +301,7 @@ function OfficeRoom(props) {
       </mesh>
       {/* layar hologram melayang */}
       <MainScreen {...props} holo w={2.8} h={1.58} position={[0, 2.25, BACK + 2.9]} />
-      <group ref={group}>
+      <group ref={group} userData={{ dynamic: true }}>
         {panels.map((pn, i) => (
           <mesh key={i} position={pn.p} rotation-y={pn.r}>
             <planeGeometry args={pn.s} />
@@ -451,7 +451,7 @@ function LabRoom(props) {
         <group key={dz} position={[-6.1, 0, R + dz]}>
           <B p={[0, 1.3, 0]} s={[1.1, 2.6, 2]} c="#1a1e24" m={0.5} r={0.4} />
           {Array.from({ length: 12 }, (_, i) => (
-            <mesh key={i} position={[0.56, 0.4 + i * 0.18, -0.6 + (i % 3) * 0.6]}>
+            <mesh key={i} userData={{ dynamic: true }} position={[0.56, 0.4 + i * 0.18, -0.6 + (i % 3) * 0.6]}>
               <boxGeometry args={[0.02, 0.04, 0.2]} />
               <meshStandardMaterial ref={(m) => { leds.current[r * 12 + i] = m }} color="#000" emissive={i % 4 ? '#4fffb0' : '#5fe0ff'} emissiveIntensity={1} toneMapped={false} />
             </mesh>
@@ -468,7 +468,7 @@ function LabRoom(props) {
         <meshBasicMaterial color="#4fffb0" transparent opacity={0.25} toneMapped={false} />
       </mesh>
       {/* hologram dibuat lebih kecil & rendah, layar dinaikkan: dari pintu layar tidak tertutup */}
-      <mesh ref={holo} position={[0, 1.55, R + 1.5]}>
+      <mesh ref={holo} userData={{ dynamic: true }} position={[0, 1.55, R + 1.5]}>
         <icosahedronGeometry args={[0.42, 1]} />
         <meshBasicMaterial color="#4fffb0" wireframe transparent opacity={0.8} toneMapped={false} />
       </mesh>

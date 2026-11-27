@@ -9,6 +9,7 @@ import Journey from './Journey'
 import Buildings from './Buildings'
 import Interior from './Interior'
 import ContactSpot from './ContactSpot'
+import { mergeStatic } from '../mergeStatic'
 import {
   camState, windTime, pushOut, journeySpots, buildingSpots, gardenObstacles, roomObstacles,
   GARDEN_BOUNDS, ROOM_BOUNDS, ROOM, ROOM_SPAWN, ROOM_EXIT, SCREEN_SPOT, CONTACT, PLAYER_START,
@@ -151,10 +152,33 @@ export default function Scene({ mode, world, progressRef, onFocus, onWorldSwitch
   const entry = useRef(1)
   const [ready, setReady] = useState(false)
   const { camera } = useThree()
+  const getState = useThree((st) => st.get)
+  const lastShadowP = useRef(-1)
+  const gardenRoot = useRef()
+  const roomRoot = useRef()
   const explore = mode === 'explore'
   const inRoom = world !== 'garden'
   const project = buildingSpots.find((b) => b.id === world) ?? null
   useOrbitControls(explore && ready)
+
+  // kompilasi shader di belakang layar (tidak membekukan halaman saat pertama kali di-scroll)
+  // gabungkan mesh yang diam supaya draw call jauh lebih sedikit (taman & isi gedung)
+  useLayoutEffect(() => mergeStatic(gardenRoot.current), [])
+  useLayoutEffect(() => (inRoom ? mergeStatic(roomRoot.current) : undefined), [inRoom, world])
+
+  useEffect(() => {
+    const { gl, scene, camera: cam } = getState()
+    gl.debug.checkShaderErrors = import.meta.env.DEV
+    gl.compileAsync?.(scene, cam).catch(() => {})
+  }, [getState])
+
+  // bayangan tidak digambar ulang tiap frame: di mode scroll hanya saat gerbang bergerak
+  useEffect(() => {
+    const { shadowMap } = getState().gl
+    shadowMap.autoUpdate = explore
+    shadowMap.needsUpdate = true
+    lastShadowP.current = -1
+  }, [explore, world, getState])
 
   // pindah dunia: taruh pemain di titik masuk.
   // Dibandingkan dengan dunia sebelumnya (bukan posisi pemain), dan pakai useLayoutEffect supaya
@@ -217,6 +241,10 @@ export default function Scene({ mode, world, progressRef, onFocus, onWorldSwitch
       if (ready) setReady(false)
       // ===== mode scroll: kamera mendekat pelan ke gerbang & pintu terbuka (tidak masuk otomatis) =====
       const t = progressRef.current
+      if (Math.abs(t - lastShadowP.current) > 0.002) {
+        lastShadowP.current = t
+        state.gl.shadowMap.needsUpdate = true
+      }
       gateOpen.current = smooth(0.12, 0.7, t)
       const e = smooth(0, 1, t)
       gateCam.set(0, 2.6 - e * 0.5, 22 - e * 8)
@@ -341,7 +369,7 @@ export default function Scene({ mode, world, progressRef, onFocus, onWorldSwitch
       />
       <pointLight ref={playerLight} intensity={7} distance={8} color="#ffc48a" />
 
-      <group visible={!inRoom}>
+      <group ref={gardenRoot} visible={!inRoom}>
         <Garden playerRef={player} />
         <GardenGate openRef={gateOpen} />
         <Journey activeRef={story} />
@@ -349,7 +377,9 @@ export default function Scene({ mode, world, progressRef, onFocus, onWorldSwitch
         <ContactSpot activeRef={contact} onOpen={onOpenContact} />
       </group>
 
-      {inRoom && <Interior project={project} nearRef={screen} onOpen={onOpenProject} />}
+      <group ref={roomRoot}>
+        {inRoom && <Interior project={project} nearRef={screen} onOpen={onOpenProject} />}
+      </group>
 
       <Character
         playerRef={player}

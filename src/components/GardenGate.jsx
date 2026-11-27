@@ -38,7 +38,7 @@ function DoorLeaf({ side, openRef, map }) {
     ref.current.rotation.y = side * openRef.current * 1.45
   })
   return (
-    <group ref={ref} position={[-side * (POST_X - 0.21), 0.22, -0.05]}>
+    <group ref={ref} userData={{ dynamic: true }} position={[-side * (POST_X - 0.21), 0.22, -0.05]}>
       <group position={[side * LEAF_W / 2, LEAF_H / 2, 0]}>
         <mesh castShadow receiveShadow>
           <boxGeometry args={[LEAF_W, LEAF_H, 0.12]} />

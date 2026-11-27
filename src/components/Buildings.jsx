@@ -276,7 +276,7 @@ function Building({ b, nearRef }) {
         <ringGeometry args={[0.8, 1.0, 48]} />
         <meshBasicMaterial ref={ring} color={b.accent} transparent opacity={0.45} depthWrite={false} toneMapped={false} />
       </mesh>
-      <mesh ref={arrow} position={[b.door[0], 1.6, b.door[1]]} rotation-x={Math.PI}>
+      <mesh ref={arrow} userData={{ dynamic: true }} position={[b.door[0], 1.6, b.door[1]]} rotation-x={Math.PI}>
         <coneGeometry args={[0.18, 0.35, 4]} />
         <meshBasicMaterial color={b.accent} toneMapped={false} />
       </mesh>

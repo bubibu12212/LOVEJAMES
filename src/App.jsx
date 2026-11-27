@@ -24,7 +24,7 @@ export default function App() {
   const [fade, setFade] = useState(false)
   const [inView, setInView] = useState(false)
   const [near, setNear] = useState(false)
-  const [dpr, setDpr] = useState(1.5)
+  const [dpr, setDpr] = useState(1)
   const [canEnter, setCanEnter] = useState(false)
   const section = useRef()
   const stage = useRef()
@@ -93,10 +93,15 @@ export default function App() {
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting))
     io.observe(section.current)
-    // mulai muat taman sedikit sebelum terlihat, lalu biarkan tetap terpasang
-    const pre = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); pre.disconnect() } }, { rootMargin: '500px 0px' })
+    // taman dimuat & disiapkan di belakang layar saat browser sedang santai setelah halaman terbuka,
+    // atau lebih cepat kalau pengunjung sudah mendekati section Projects
+    const go = () => setNear(true)
+    const pre = new IntersectionObserver(([e]) => { if (e.isIntersecting) go() }, { rootMargin: '1500px 0px' })
     pre.observe(section.current)
-    return () => { io.disconnect(); pre.disconnect() }
+    const idle = window.requestIdleCallback ?? ((f) => setTimeout(f, 1500))
+    const cancel = window.cancelIdleCallback ?? clearTimeout
+    const id = idle(go, { timeout: 4000 })
+    return () => { io.disconnect(); pre.disconnect(); cancel(id) }
   }, [])
 
   useEffect(() => {

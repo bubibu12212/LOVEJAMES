@@ -163,8 +163,8 @@ export function Clock({ p, rot = 0, face = '#f5f1ea', rim = '#1b1c1f' }) {
         <circleGeometry args={[0.28, 32]} />
         <meshStandardMaterial color={face} />
       </mesh>
-      <group ref={hour} position={[0, 0, 0.04]}><B p={[0, 0.07, 0]} s={[0.025, 0.15, 0.01]} c="#111" cast={false} /></group>
-      <group ref={min} position={[0, 0, 0.045]}><B p={[0, 0.1, 0]} s={[0.015, 0.21, 0.01]} c="#111" cast={false} /></group>
+      <group ref={hour} userData={{ dynamic: true }} position={[0, 0, 0.04]}><B p={[0, 0.07, 0]} s={[0.025, 0.15, 0.01]} c="#111" cast={false} /></group>
+      <group ref={min} userData={{ dynamic: true }} position={[0, 0, 0.045]}><B p={[0, 0.1, 0]} s={[0.015, 0.21, 0.01]} c="#111" cast={false} /></group>
     </group>
   )
 }

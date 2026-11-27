@@ -346,7 +346,7 @@ export default function Scene({ mode, world, progressRef, onFocus, onWorldSwitch
       <fog attach="fog" args={['#191326', 30, 165]} />
       <hemisphereLight args={['#6a6fb0', '#20160f', 0.6]} />
       <ambientLight intensity={0.14} />
-      <Environment resolution={256} frames={1} environmentIntensity={0.5}>
+      <Environment resolution={64} frames={1} environmentIntensity={0.5}>
         <Lightformer intensity={2.2} color="#ff7eb6" position={[40, 10, -20]} scale={[60, 10, 1]} target={[0, 0, 0]} />
         <Lightformer intensity={1.8} color="#7fe8ff" position={[-40, 12, -10]} scale={[60, 10, 1]} target={[0, 0, 0]} />
         <Lightformer intensity={1.2} color="#ffb070" position={[0, 8, 50]} scale={[80, 12, 1]} target={[0, 0, 0]} />

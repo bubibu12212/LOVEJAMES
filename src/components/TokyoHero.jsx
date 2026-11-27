@@ -156,6 +156,14 @@ export default function TokyoHero() {
   const wrap = useRef()
   const [visible, setVisible] = useState(true)
   const [dpr, setDpr] = useState(1.5)
+  // shader dikompilasi di belakang layar dulu; menara baru digambar (dan muncul pelan) setelah siap,
+  // supaya animasi teks pembuka tidak tersendat
+  const [ready, setReady] = useState(false)
+  const onCreated = ({ gl, scene, camera }) => {
+    const done = () => setReady(true)
+    if (gl.compileAsync) gl.compileAsync(scene, camera).then(done, done)
+    else done()
+  }
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting))
     io.observe(wrap.current)
@@ -163,8 +171,8 @@ export default function TokyoHero() {
   }, [])
 
   return (
-    <div className="hero-canvas" ref={wrap}>
-      <Canvas dpr={dpr} gl={{ powerPreference: 'high-performance' }} frameloop={visible ? 'always' : 'never'} camera={{ position: [0, 8, 44], fov: 38, near: 0.5, far: 400 }}>
+    <div className={`hero-canvas ${ready ? 'ready' : ''}`} ref={wrap}>
+      <Canvas dpr={dpr} gl={{ powerPreference: 'high-performance' }} frameloop={visible && ready ? 'always' : 'never'} onCreated={onCreated} camera={{ position: [0, 8, 44], fov: 38, near: 0.5, far: 400 }}>
         {/* resolusi turun otomatis kalau FPS perangkat rendah */}
         <PerformanceMonitor onIncline={() => setDpr(1.5)} onDecline={() => setDpr(1)} flipflops={3} onFallback={() => setDpr(1)} />
         <color attach="background" args={['#0a0a0b']} />

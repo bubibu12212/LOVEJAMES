@@ -81,7 +81,8 @@ body.locked .nav { display: none; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 96px var(--gutter) 64px; overflow: hidden; isolation: isolate; background: var(--bg-2); }
-.hero-canvas { position: absolute; inset: 0; z-index: -2; }
+.hero-canvas { position: absolute; inset: 0; z-index: -2; opacity: 0; transition: opacity 1.2s ease; }
+.hero-canvas.ready { opacity: 1; }
 .hero-shade {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
   /* lapisan pertama paling atas: pudar ke warna About harus di atas bayangan kiri, supaya tidak ada garis */

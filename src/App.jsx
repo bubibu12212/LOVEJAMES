@@ -94,15 +94,16 @@ export default function App() {
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting))
     io.observe(section.current)
-    // taman dimuat & disiapkan di belakang layar saat browser sedang santai setelah halaman terbuka,
-    // atau lebih cepat kalau pengunjung sudah mendekati section Projects
+    // taman disiapkan di belakang layar: saat pengunjung mendekati section Projects, atau saat browser
+    // santai beberapa detik setelah halaman terbuka (tidak bentrok dengan animasi pembuka hero)
     const go = () => setNear(true)
-    const pre = new IntersectionObserver(([e]) => { if (e.isIntersecting) go() }, { rootMargin: '1500px 0px' })
+    const pre = new IntersectionObserver(([e]) => { if (e.isIntersecting) go() }, { rootMargin: '400px 0px' })
     pre.observe(section.current)
-    const idle = window.requestIdleCallback ?? ((f) => setTimeout(f, 1500))
+    const idle = window.requestIdleCallback ?? ((f) => setTimeout(f, 1))
     const cancel = window.cancelIdleCallback ?? clearTimeout
-    const id = idle(go, { timeout: 4000 })
-    return () => { io.disconnect(); pre.disconnect(); cancel(id) }
+    let id
+    const wait = setTimeout(() => { id = idle(go, { timeout: 3000 }) }, 6000)
+    return () => { io.disconnect(); pre.disconnect(); clearTimeout(wait); if (id) cancel(id) }
   }, [])
 
   useEffect(() => {
@@ -131,7 +132,7 @@ export default function App() {
           <div className={`stage ${mode === 'explore' ? 'is-explore' : ''}`} ref={stage}>
             <KeyboardControls map={keyMap}>
               {near && <Canvas
-                shadows
+                shadows="percentage"
                 dpr={dpr}
                 gl={{ powerPreference: 'high-performance' }}
                 frameloop={inView || mode === 'explore' ? 'always' : 'never'}

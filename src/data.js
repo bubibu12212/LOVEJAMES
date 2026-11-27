@@ -14,7 +14,7 @@ export const profile = {
     { label: 'Focus', value: 'Software Development' },
     { label: 'Based in', value: 'Indonesia' },
   ],
-  skills: ['JavaScript', 'Python', 'React', 'Node.js', 'SQL', 'Git', 'Figma', 'Three.js'],
+  skills: ['JavaScript', 'TypeScript', 'Python', 'Go', 'React', 'Next.js', 'Node.js', 'Tailwind CSS', 'SQL', 'PostgreSQL', 'Docker', 'Git', 'Figma', 'Three.js'],
   // Foto untuk bagian About: taruh file di public/photo.jpg (kosongkan '' kalau belum ada)
   photo: '/gallery/ica.webp',
   // true = tampilkan animasi Three.js buatanmu (src/components/About3D.jsx) di bagian About, menggantikan foto
@@ -72,6 +72,34 @@ export const journey = [
 const shots = (dir, n, pad = 1) => Array.from({ length: n }, (_, i) => `/projects/${dir}/${String(i + 1).padStart(pad, '0')}.webp`)
 
 export const stations = [
+  { id: 'coerina', interior: 'house', category: 'Full-stack · E-commerce', title: 'COERINA.STORE',
+    desc: 'Full-stack K-pop merch store, from 12 Figma screens to a React + Go app running on Docker.',
+    details: 'COERINA.STORE is a complete e-commerce app for albums, photocards and K-pop merchandise (a fan-made concept, not affiliated with any label). I designed 12 screens in Figma, then built them into a full-stack app: a React frontend, a Go REST API and a PostgreSQL database, all running through Docker Compose behind Nginx. Product photos are intentionally gradient placeholders, as in the design.',
+    features: [
+      'Shop with category filters, live search with keyboard navigation, product variants and hover zoom',
+      'Cart with vouchers, checkout with couriers and payment options, and an order tracking timeline',
+      'Seller Center: sales dashboard with a 7-day chart, order packing checklist, product manager with drag-and-drop photo upload',
+      'Real security: bcrypt password hashing, account lockout, two-layer rate limiting (Nginx + Go) and HttpOnly session cookies',
+      'Strict HTTP headers (CSP, X-Frame-Options), magic-byte upload checks and read-only containers',
+      'Lively UI: fly-to-cart animation, skeleton loading, confetti and respect for reduced-motion settings',
+    ],
+    tech: ['React', 'Vite', 'Go', 'Gin', 'GORM', 'PostgreSQL', 'Docker', 'Docker Compose', 'Nginx', 'Figma'],
+    tools: ['React', 'Go', 'PostgreSQL', 'Docker', 'Nginx', 'Figma', 'JavaScript', 'Vite'],
+    images: shots('coerina', 10, 2), link: 'https://github.com/bubibu12212/coerina_shop' },
+  { id: 'nophonezone', interior: 'lab', category: 'AI · Web App', title: 'FocusGuard — No Phone Zone',
+    desc: 'Webcam focus guard: an in-browser YOLO model spots your phone and plays a meme to scold you.',
+    details: 'FocusGuard (NoPhoneZone) helps you stay focused. It uses the laptop camera and a YOLO11 object-detection model to spot a phone in your hand in real time, then plays a meme video to tell you off. The model runs entirely in the browser through WebAssembly, so the video never leaves your device.',
+    features: [
+      'Real-time detection with YOLO11n exported to ONNX and run in the browser via onnxruntime-web',
+      'Own pre- and post-processing: letterbox to 640×640, tensor conversion, score filtering and Non-Max Suppression',
+      'Smoothing: a phone counts only when seen in at least 60% of the last 10 frames, so the status does not flicker',
+      'Focus timer, daily history and stats saved through Next.js route handlers',
+      'Privacy first: video stays on the device and history is separated per browser with a hashed HttpOnly cookie',
+      'Adjustable detection sensitivity (confidence threshold)',
+    ],
+    tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'YOLO11', 'ONNX Runtime Web', 'WebAssembly', 'Node.js', 'Python'],
+    tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Python'],
+    images: [], link: 'https://github.com/bubibu12212/NoPhoneZone' },
   { id: 'hscode', interior: 'studio', category: 'Final Thesis · AI', title: 'DYX — HS Code AI Chatbot',
     desc: 'AI chatbot that classifies goods into Indonesian HS Codes (BTKI 2022) with tariffs, licenses and a confidence score.',
     details: 'DYX is an AI-powered web app that helps import/export teams classify goods into Indonesian HS Codes (BTKI 2022). Users type a product name, speak it, or upload an Excel file, and get back the HS Code, tariffs, import-license info, a confidence score, a risk level and alternative codes. The pictures are pages from the user guide.',

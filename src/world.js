@@ -160,7 +160,7 @@ export function pushOut(p, obstacles, pad, useHeight = false) {
   }
 }
 
-export const ACCENTS = ['#ff4f6d', '#5fe0ff', '#ffb35e', '#c58bff', '#4fffb0', '#ff8a3d']
+export const ACCENTS = ['#ff4f6d', '#5fe0ff', '#ffb35e', '#c58bff', '#4fffb0', '#ff8a3d', '#ffe066']
 
 // titik cerita: kiri-kanan bergantian di pinggir jalan
 export const journeySpots = journey.slice(0, 8).map((j, i) => {
@@ -197,7 +197,9 @@ for (let z = -4; z > -39; z -= 7) {
 }
 tree(-12.5, -45, 1.15); tree(12.5, -46, 1.15); tree(-13.2, -53.5); tree(13.4, -53)
 tree(-6.2, -67.2, 0.85); tree(6.2, -67, 0.85); tree(-6.2, -81, 0.85); tree(6.2, -81.4, 0.85)
-tree(0, -109, 1.5); tree(-7.5, -104, 1.1); tree(7.5, -103.5, 1.1); tree(-12, -97); tree(12, -97.5)
+tree(0, -109, 1.5); tree(7.5, -103.5, 1.1); tree(12, -97.5)
+// sisi kiri ujung taman: pohon hanya kalau belum ada gedung ke-7 di sana (z ≈ -102)
+if (stations.length < 7) { tree(-7.5, -104, 1.1); tree(-12, -97) } else tree(-5.6, -108.5, 1.05)
 // di luar gerbang
 tree(-9, 4.5, 1.1); tree(9.5, 4, 1.1); tree(-15, 3, 1.2); tree(15.5, 3.5, 1.2)
 

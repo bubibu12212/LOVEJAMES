@@ -137,7 +137,7 @@ function Gallery({ images, start = 0, big = false, onZoom, onIndex }) {
   )
 }
 
-function ProjectModal({ project, onClose }) {
+export function ProjectModal({ project, onClose, fixed = false }) {
   const [zoom, setZoom] = useState(null) // index gambar yang dibuka layar penuh
   const [at, setAt] = useState(0)
   // Esc: tutup layar penuh dulu, baru jendela project
@@ -145,7 +145,7 @@ function ProjectModal({ project, onClose }) {
   const n = String(project.index + 1).padStart(2, '0')
   const images = project.images ?? []
   return (
-    <div className="lightbox" onClick={onClose}>
+    <div className={`lightbox ${fixed ? 'lightbox-page' : ''}`} onClick={onClose}>
       <article className="project-modal" onClick={(e) => e.stopPropagation()} style={{ '--accent': project.accent }}>
         <p className="mono pm-cat"><span>{n}</span> {project.category}</p>
         <h3 className="display">{project.title}</h3>

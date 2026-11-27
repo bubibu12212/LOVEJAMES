@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber'
 import { KeyboardControls, PerformanceMonitor } from '@react-three/drei'
 import Overlay from './components/Overlay'
 import { Nav, Hero, About, Contact } from './components/Sections'
+import ProjectDeck from './components/ProjectDeck'
 
 // taman 3D (kode + model pohon & karakter) baru diunduh saat pengunjung mendekati section Projects
 const Scene = lazy(() => import('./components/Scene'))
@@ -169,6 +170,8 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      <ProjectDeck />
 
       <Contact />
     </>

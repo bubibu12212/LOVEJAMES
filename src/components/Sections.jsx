@@ -15,10 +15,11 @@ export function Nav() {
   const [current, setCurrent] = useState('top')
   useEffect(() => {
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) setCurrent(e.target.id) }),
+      // daftar kartu project (#project-list) dihitung sebagai bagian dari menu Projects
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) setCurrent(e.target.id === 'project-list' ? 'projects' : e.target.id) }),
       { rootMargin: '-45% 0px -50% 0px' }
     )
-    NAV.forEach((n) => { const el = document.getElementById(n.id); if (el) io.observe(el) })
+    ;[...NAV.map((n) => n.id), 'project-list'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el) })
     return () => io.disconnect()
   }, [])
 

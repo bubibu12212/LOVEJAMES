@@ -125,7 +125,7 @@ export const stations = [
     ],
     tech: ['Python', 'ICMP Ping', 'TCP Probe', 'ARP', 'JSON'],
     tools: ['Python', 'PowerShell', 'VS Code', 'JSON'],
-    images: shots('wifi', 1), link: '' },
+    images: shots('wifi', 1), link: 'https://github.com/bubibu12212/scaner_wif1.git' },
   { id: 'metadata', interior: 'dorm', category: 'Privacy · Web App', title: 'Metadata Cleaner',
     desc: 'Pixel-art web app that reveals the hidden EXIF data in a photo, including GPS, and strips it in one click.',
     details: 'A web application that helps users protect their privacy by detecting and removing hidden metadata from photos. Users upload an image, see what it reveals (camera info, timestamps and GPS location), and download a clean copy.',
